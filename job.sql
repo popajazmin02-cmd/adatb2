@@ -1,4 +1,12 @@
 BEGIN
+  dbms_scheduler.drop_job(job_name => 'pnsz_napi_ellenorzes_job', force => TRUE);
+EXCEPTION
+  WHEN OTHERS THEN
+    NULL;
+END;
+/
+
+BEGIN
   dbms_scheduler.create_job(
     job_name   => 'pnsz_napi_ellenorzes_job',
     job_type   => 'PLSQL_BLOCK',
@@ -25,7 +33,7 @@ END;
 
 
 BEGIN
-  dbms_scheduler.run_job(job_name => 'PNSZ_NAPI_ELLENORZES_JOB');
+  dbms_scheduler.run_job(job_name => 'pnsz_napi_ellenorzes_job');
 END;
 /
 
